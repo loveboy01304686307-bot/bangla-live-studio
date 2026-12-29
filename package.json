@@ -2,14 +2,15 @@
   "name": "bangla-live-studio",
   "version": "2.0.0",
   "description": "Bangla Live Studio — Windows Desktop Autonomous AI Voice & Coding Agent with 10-Key Gemini Vault, All Upgraded Models Auto-Failover, and PC Build/Download Center.",
+  "author": "Bangla Live Studio",
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {
     "start": "node server.mjs",
     "dev": "node --watch server.mjs",
     "desktop": "electron .",
-    "build:win": "electron-builder --win nsis portable",
-    "build:win:portable": "electron-builder --win portable"
+    "build:win": "electron-builder --win nsis portable --publish never",
+    "build:win:portable": "electron-builder --win portable --publish never"
   },
   "engines": {
     "node": ">=20.0.0"
@@ -45,14 +46,17 @@
           "target": "portable",
           "arch": ["x64"]
         }
-      ],
-      "artifactName": "${productName}-${version}-${target}.${ext}"
+      ]
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
+      "createStartMenuShortcut": true,
+      "artifactName": "Bangla-Live-Studio-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Bangla-Live-Studio-Portable-${version}.${ext}"
     }
   }
 }
